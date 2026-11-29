@@ -191,6 +191,12 @@ h4 { font-family: var(--font-display); font-weight: 700; text-transform: upperca
   transition: color .2s, background .2s;
 }
 .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+/* 8 links: aperta um pouco em telas médias para caber ao lado da marca e do botão da Twitch */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav .container { gap: 12px; }
+  .nav-links { gap: 0; }
+  .nav-links a { padding: 8px 9px; font-size: 13px; }
+}
 .nav-links a[aria-current="page"] { color: var(--text); }
 .nav-links a[aria-current="page"]::after {
   content: ''; position: absolute; left: 50%; bottom: 0; width: 16px; height: 2px;
@@ -419,6 +425,88 @@ body.menu-open { overflow: hidden; }
 .empty i { font-size: 40px; color: var(--red); margin-bottom: 16px; }
 .empty h3 { font-size: 34px; margin-bottom: 8px; }
 .empty p { color: var(--muted); max-width: 460px; margin: 0 auto 20px; }
+
+/* ---------- Discord ---------- */
+.dc {
+  --discord: #5865f2;
+  display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 16px;
+}
+.dc-server, .dc-side {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px;
+}
+.dc-server {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 20px;
+  background:
+    linear-gradient(180deg, rgba(17,17,24,0.55), var(--surface) 70%),
+    var(--dc-banner, linear-gradient(135deg, rgba(88,101,242,0.35), rgba(88,101,242,0) 70%)) center / cover no-repeat,
+    var(--surface);
+}
+.dc-head { display: flex; gap: 16px; align-items: center; }
+.dc-head h3 { font-size: 30px; line-height: 1.05; }
+.dc-head p { color: var(--muted); font-size: 14px; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dc-icon { width: 72px; height: 72px; flex: none; border-radius: 22px; object-fit: cover; border: 1px solid var(--line-strong); background: var(--discord); }
+.dc-icon--empty { display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 34px; color: #fff; }
+.dc-counts { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--text-2); font-size: 14px; }
+.dc-counts span { display: inline-flex; align-items: center; gap: 8px; }
+.dc-counts b { color: var(--text); font-size: 18px; }
+.dc-join { margin-top: auto; background: var(--discord); border-color: var(--discord); }
+.dc-join:hover { box-shadow: 0 14px 40px -10px rgba(88,101,242,0.6); border-color: var(--discord); }
+
+.dc-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.dc-dot--online { background: var(--green); }
+.dc-dot--idle { background: var(--gold); }
+.dc-dot--dnd { background: var(--red); }
+.dc-dot--members { background: var(--muted); }
+
+.dc-title { font-size: 14px; font-family: var(--font-body); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+.dc-members { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 12px; }
+.dc-member { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: var(--radius-sm); min-width: 0; }
+.dc-member:hover { background: var(--surface-2); }
+.dc-avatar { position: relative; flex: none; width: 36px; height: 36px; }
+.dc-avatar img, .dc-avatar > span { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--surface-3); display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.dc-avatar .dc-dot { position: absolute; right: -2px; bottom: -2px; width: 12px; height: 12px; border: 2px solid var(--surface); }
+.dc-who { display: flex; flex-direction: column; min-width: 0; }
+.dc-who b, .dc-who small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dc-who b { font-size: 14px; font-weight: 600; }
+.dc-who small { font-size: 12px; color: var(--muted); }
+.dc-who small i { font-size: 10px; }
+.dc-more { display: flex; align-items: center; padding: 8px; color: var(--muted); font-size: 13px; font-weight: 600; }
+.dc-voice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.dc-voice .badge { text-transform: none; letter-spacing: 0; font-size: 12px; height: 28px; }
+.dc-empty { height: 100%; min-height: 180px; display: grid; place-content: center; text-align: center; color: var(--muted); }
+.dc-empty i { font-size: 40px; color: var(--discord); margin-bottom: 12px; }
+a.dc-more { gap: 8px; height: 100%; border-radius: var(--radius-sm); }
+a.dc-more:hover { color: var(--text); background: var(--surface-2); }
+
+/* Página /discord/ */
+.dc-page { --discord: #5865f2; display: grid; grid-template-columns: minmax(280px, 360px) 1fr; gap: 16px; align-items: start; }
+.dc-aside { display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(var(--nav-h) + 16px); }
+.dc-aside .dc-server { min-height: 260px; }
+.dc-server.is-skeleton { border-radius: var(--radius-lg); }
+.dc-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px; min-width: 0; }
+.dc-main .toolbar { margin-bottom: 20px; }
+.dc-main .chip { font-family: inherit; cursor: pointer; }
+.dc-members--page { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.dc-members .empty { list-style: none; }
+.dc-member.is-skeleton .dc-avatar { border-radius: 50%; }
+.dc-member.is-skeleton .dc-who { flex: 1; }
+.dc-member.is-skeleton .line { height: 12px; width: 70%; }
+.dc-updated { margin-top: 20px; font-size: 12px; color: var(--muted); }
+.dc-updated:empty { display: none; }
+.dc-channels { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 420px; overflow-y: auto; margin-right: -8px; padding-right: 8px; }
+.dc-channel { padding: 8px 10px; border-radius: var(--radius-sm); color: var(--muted); font-size: 14px; }
+.dc-channel.is-active { color: var(--text); background: var(--surface-2); }
+.dc-channel-row { display: flex; justify-content: space-between; gap: 12px; }
+.dc-channel-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-channel-row b { font-weight: 600; font-variant-numeric: tabular-nums; opacity: .7; }
+.dc-channel.is-active .dc-channel-row b { color: var(--green); opacity: 1; }
+.dc-faces { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+.dc-faces img, .dc-faces span { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; background: var(--surface-3); display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+.dc-title i { margin-right: 6px; }
+@media (max-width: 960px) { .dc-page { grid-template-columns: 1fr; } .dc-aside { position: static; } }
+@media (max-width: 480px) { .dc-box { padding: 18px; } .dc-members--page { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .dc { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .dc-server, .dc-side { padding: 18px; } .dc-members { grid-template-columns: 1fr; } }
 
 /* ---------- Agenda ---------- */
 .schedule { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }

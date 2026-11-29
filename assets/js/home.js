@@ -121,6 +121,24 @@
       '<a class="btn btn-primary" href="https://youtube.com/@MestreJinBruno" target="_blank" rel="noopener">Abrir canal</a></div>';
   });
 
+  // ---- Discord (CDN): resumo; a lista completa fica em /discord/ ----
+  var DC_MAX = 9;
+  function renderDiscord(d) {
+    var section = document.getElementById('discord');
+    var el = document.getElementById('discord-card');
+    if (!d || !section || !el) return;
+    var members = Array.isArray(d.members) ? d.members : [];
+    var extra = members.length > DC_MAX
+      ? '<li><a class="dc-more" href="/discord/">+' + (members.length - DC_MAX) + ' online <i class="fas fa-arrow-right"></i></a></li>' : '';
+    var right = d.widget && members.length
+      ? '<h3 class="dc-title">Online agora</h3><ul class="dc-members">' + members.slice(0, DC_MAX).map(MJB.dc.memberItem).join('') + extra + '</ul>'
+      : '<div class="dc-empty"><i class="fab fa-discord"></i><p>Entre no servidor para ver quem está por lá.</p></div>';
+    el.innerHTML = MJB.dc.serverCard(d) + '<div class="dc-side">' + right + '</div>';
+    section.hidden = false;
+    MJB.reveal(section);
+  }
+  MJB.discord().then(renderDiscord).catch(function () {});
+
   // ---- Lives passadas (Twitch) ----
   function renderVods(d) {
     var section = document.getElementById('lives');

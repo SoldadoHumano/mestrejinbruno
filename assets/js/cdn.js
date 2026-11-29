@@ -8,14 +8,21 @@
   var CDN = 'https://cdn.byvitor.com.br/mestrejinbruno';
   var cache = {};
 
-  /** Envia um evento de métrica (view ou click). Nunca lança erro. */
+  /**
+   * Envia um evento de métrica (view ou click). Nunca lança erro.
+   * Usa fetch com keepalive e não sendBeacon: bloqueadores de anúncio barram beacons
+   * para outro domínio (net::ERR_BLOCKED_BY_CLIENT). text/plain = sem preflight de CORS.
+   */
   function track(event) {
     try {
       var payload = { p: location.pathname + location.search, r: document.referrer };
       for (var k in event) payload[k] = event[k];
       var body = JSON.stringify(payload);
-      var sent = navigator.sendBeacon && navigator.sendBeacon(CDN + '/e', body);
-      if (!sent) fetch(CDN + '/e', { method: 'POST', body: body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+      var opts = { method: 'POST', body: body, keepalive: true, mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain' } };
+      fetch(CDN + '/a', opts).then(function (r) {
+        // CDN ainda sem a rota nova: usa a antiga.
+        if (r.status === 404 || r.status === 405) return fetch(CDN + '/e', opts);
+      }).catch(function () {});
     } catch (e) { /* métricas nunca quebram o site */ }
   }
 
@@ -48,6 +55,11 @@
     return getJSON('/twitch?limit=' + (opts.limit || 12)).then(function (d) {
       return { live: (d && d.live) || null, vods: (d && Array.isArray(d.vods)) ? d.vods : [] };
     });
+  }
+
+  /** Servidor do Discord: totais e quem está online (null se não configurado). */
+  function discord() {
+    return getJSON('/discord').then(function (d) { return d && d.server ? d : null; });
   }
 
   /* ---------------- utilitários ---------------- */
@@ -179,7 +191,7 @@
   });
 
   window.MJB = {
-    CDN: CDN, track: track, youtube: youtube, twitch: twitch,
+    CDN: CDN, track: track, youtube: youtube, twitch: twitch, discord: discord,
     esc: esc, safeUrl: safeUrl, compact: compact, duration: duration, timeAgo: timeAgo, fullDate: fullDate,
     twitchThumb: twitchThumb, LEGACY_VIDEOS: LEGACY_VIDEOS, videoCard: videoCard, skeletons: skeletons, FALLBACK_THUMB: FALLBACK_THUMB
   };
