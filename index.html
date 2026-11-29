@@ -1,1141 +1,350 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MestreJinBruno</title>
-    <link rel="icon" type="image/png" href="GeneralImages/logo.png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Teko:wght@400;600;700&display=swap"
-        rel="stylesheet">
-
-    <meta name="description"
-        content="Gameplay de alta performance, resenha sem filtro e a comunidade mais leal do cenário. Venha fazer parte dessa comunidade!">
-    <meta name="robots" content="index, follow">
-
-    <meta property="og:title" content="MestreJinBruno" />
-    <meta property="og:description"
-        content="Gameplay de alta performance, resenha sem filtro e a comunidade mais leal do cenário.<br> Venha fazer parte dessa comunidade!" />
-    <meta property="og:image" content="https://mestrejinbrunoficial.com.br/2.png" />
-    <meta property="og:url" content="https://mestrejinbrunoficial.com.br" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="MestreJinBruno" />
-    <meta property="og:locale" content="pt_BR" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@MestreJinBruno" />
-    <meta name="twitter:creator" content="@MestreJinBruno" />
-    <meta name="twitter:title" content="MestreJinBruno" />
-    <meta name="twitter:description"
-        content="Gameplay de alta performance, resenha sem filtro e a comunidade mais leal do cenário.<br> Venha fazer parte dessa comunidade!" />
-    <meta name="twitter:image" content="https://mestrejinbrunoficial.com.br/2.png" />
-    <style>
-        :root {
-            --primary: #EF4444;
-            --dark: #0a0a0a;
-            --light: #ffffff;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--dark);
-            color: #e5e5e5;
-            overflow-x: hidden;
-        }
-
-        h1,
-        h2,
-        h3,
-        h4,
-        .nav-item {
-            font-family: 'Teko', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Background Grid */
-        .grid-bg {
-            background-image:
-                linear-gradient(rgba(20, 20, 20, 0.8) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(20, 20, 20, 0.8) 1px, transparent 1px);
-            background-size: 50px 50px;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-        }
-
-        /* Red Glow Effect */
-        .glow-red {
-            box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
-            animation: pulse-red 3s infinite;
-        }
-
-        @keyframes pulse-red {
-            0% {
-                box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
-            }
-
-            50% {
-                box-shadow: 0 0 30px rgba(239, 68, 68, 0.6);
-            }
-
-            100% {
-                box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
-            }
-        }
-
-        /* Glitch Text Hover */
-        .glitch-hover:hover {
-            text-shadow: 2px 0 #fff, -2px 0 #EF4444;
-            animation: glitch 0.3s linear;
-        }
-
-        @keyframes glitch {
-            0% {
-                transform: translate(0);
-            }
-
-            20% {
-                transform: translate(-2px, 2px);
-            }
-
-            40% {
-                transform: translate(-2px, -2px);
-            }
-
-            60% {
-                transform: translate(2px, 2px);
-            }
-
-            80% {
-                transform: translate(2px, -2px);
-            }
-
-            100% {
-                transform: translate(0);
-            }
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: #000;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: #EF4444;
-            border-radius: 0;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: #fff;
-        }
-
-        /* Glass Effect */
-        .glass-effect {
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.36);
-        }
-
-        /* Typing Animation */
-        .typing-container {
-            min-height: 2.5rem;
-        }
-
-        .typing-text {
-            border-right: 2px solid white;
-            animation: blinkCursor 0.7s infinite;
-        }
-
-        @keyframes blinkCursor {
-            from {
-                border-right-color: white;
-            }
-
-            to {
-                border-right-color: transparent;
-            }
-        }
-
-        /* Floating Animation */
-        .floating {
-            animation: floating 3s ease-in-out infinite;
-        }
-
-        @keyframes floating {
-            0% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-
-            100% {
-                transform: translateY(0px);
-            }
-        }
-
-        /* Particle Animation */
-        .particle-title {
-            position: relative;
-            display: inline-block;
-        }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: particleUp 1s ease-out forwards;
-        }
-
-        @keyframes particleUp {
-            0% {
-                opacity: 1;
-                transform: translate(0, 0) scale(1);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translate(var(--x), var(--y)) scale(0.5);
-            }
-        }
-
-        /* Tech Box */
-        .tech-box {
-            background: #111;
-            border: 1px solid #333;
-            position: relative;
-        }
-
-        /* Cantos Tech */
-        .tech-box::before {
-            content: '';
-            position: absolute;
-            top: -1px;
-            left: -1px;
-            width: 15px;
-            height: 15px;
-            border-top: 3px solid #EF4444;
-            border-left: 3px solid #EF4444;
-        }
-
-        .tech-box::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            right: -1px;
-            width: 15px;
-            height: 15px;
-            border-bottom: 3px solid #EF4444;
-            border-right: 3px solid #EF4444;
-        }
-
-        /* Progress Bar */
-        .progress-container {
-            width: 100%;
-            background-color: #222;
-            height: 8px;
-            margin-top: 5px;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background-color: #EF4444;
-            box-shadow: 0 0 10px #EF4444;
-        }
-
-        /* Clip Path Button */
-        .clip-path-btn {
-            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
-        }
-
-        /* Section Container */
-        .section-container {
-            background: rgba(0, 0, 0, 0.4);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: 2rem;
-            margin: 2rem 0;
-        }
-
-        /* Day Title */
-        .day-title {
-            position: relative;
-            display: inline-block;
-        }
-
-        /* Mobile Header Fix */
-        @media (max-width: 768px) {
-            .header-logo {
-                font-size: 1.5rem !important;
-                white-space: nowrap;
-            }
-
-            .hero-title {
-                font-size: 5rem !important;
-                line-height: 1 !important;
-            }
-
-            .hero-subtitle {
-                font-size: 1.1rem !important;
-            }
-
-            .stats-section h3 {
-                font-size: 2.5rem !important;
-            }
-
-            .stats-section p {
-                font-size: 0.8rem !important;
-            }
-        }
-
-        /* Animated Clock */
-        .clock-container {
-            position: relative;
-            width: 24px;
-            height: 24px;
-        }
-
-        .clock-face {
-            width: 100%;
-            height: 100%;
-            border: 2px solid currentColor;
-            border-radius: 50%;
-            position: relative;
-        }
-
-        .clock-hand {
-            position: absolute;
-            background-color: currentColor;
-            transform-origin: bottom center;
-            border-radius: 2px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .hour-hand {
-            width: 2px;
-            height: 6px;
-            top: 6px;
-            animation: rotateHour 43200s linear infinite;
-            /* 12 hours */
-        }
-
-        .minute-hand {
-            width: 2px;
-            height: 8px;
-            top: 4px;
-            animation: rotateMinute 3600s linear infinite;
-            /* 60 minutes */
-        }
-
-        .second-hand {
-            width: 1px;
-            height: 10px;
-            top: 2px;
-            animation: rotateSecond 60s linear infinite;
-            /* 60 seconds */
-        }
-
-        /* Relógio estático (para dias não atuais) */
-        .clock-static {
-            color: #6B7280;
-            /* gray-400 */
-        }
-
-        /* Relógio animado (apenas para o dia atual) */
-        .clock-animated {
-            position: relative;
-            width: 20px;
-            height: 20px;
-        }
-
-        .clock-face-animated {
-            width: 100%;
-            height: 100%;
-            border: 2px solid #EF4444;
-            border-radius: 50%;
-            position: relative;
-        }
-
-        .clock-hand-animated {
-            position: absolute;
-            background-color: #EF4444;
-            transform-origin: bottom center;
-            border-radius: 2px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .hour-hand-animated {
-            width: 2px;
-            height: 6px;
-            top: 5px;
-            animation: rotateHour 43200s linear infinite;
-        }
-
-        .minute-hand-animated {
-            width: 2px;
-            height: 8px;
-            top: 3px;
-            animation: rotateMinute 3600s linear infinite;
-        }
-
-        .second-hand-animated {
-            width: 1px;
-            height: 9px;
-            top: 1px;
-            animation: rotateSecond 60s linear infinite;
-        }
-
-        @keyframes rotateHour {
-            from {
-                transform: translateX(-50%) rotate(0deg);
-            }
-
-            to {
-                transform: translateX(-50%) rotate(360deg);
-            }
-        }
-
-        @keyframes rotateMinute {
-            from {
-                transform: translateX(-50%) rotate(0deg);
-            }
-
-            to {
-                transform: translateX(-50%) rotate(360deg);
-            }
-        }
-
-        @keyframes rotateSecond {
-            from {
-                transform: translateX(-50%) rotate(0deg);
-            }
-
-            to {
-                transform: translateX(-50%) rotate(360deg);
-            }
-        }
-
-        /* Current Day Highlight */
-        .current-day {
-            border-left-color: #EF4444 !important;
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.05) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .current-day::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #EF4444, transparent);
-        }
-
-        .current-day:hover {
-            border-left-color: #EF4444 !important;
-            transform: none;
-        }
-
-        .current-day-title {
-            color: #EF4444 !important;
-            text-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
-        }
-
-        .current-day-badge {
-            background: #EF4444 !important;
-            color: white !important;
-        }
-
-        .current-day-text {
-            color: #f8f8f8 !important;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MestreJinBruno — Lives, vídeos e comunidade</title>
+  <meta name="description" content="Gameplay de alta performance, resenha sem filtro e a comunidade mais leal do cenário. Lives na Twitch e Kick, vídeos no YouTube e TikTok.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07070a">
+  <link rel="canonical" href="https://mestrejinbrunoficial.com.br/">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+  <meta property="og:title" content="MestreJinBruno — Lives, vídeos e comunidade">
+  <meta property="og:description" content="Gameplay de alta performance, resenha sem filtro e a comunidade mais leal do cenário. Lives na Twitch e Kick, vídeos no YouTube e TikTok.">
+  <meta property="og:image" content="https://mestrejinbrunoficial.com.br/2.png">
+  <meta property="og:url" content="https://mestrejinbrunoficial.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MestreJinBruno">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@MestreJinBruno">
+  <meta name="twitter:creator" content="@MestreJinBruno">
+  <meta name="twitter:title" content="MestreJinBruno — Lives, vídeos e comunidade">
+  <meta name="twitter:description" content="Gameplay de alta performance, resenha sem filtro e a comunidade mais leal do cenário. Lives na Twitch e Kick, vídeos no YouTube e TikTok.">
+  <meta name="twitter:image" content="https://mestrejinbrunoficial.com.br/2.png">
+
+  <link rel="preconnect" href="https://cdn.byvitor.com.br" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261128">
 </head>
 
-<body class="antialiased selection:bg-red-600 selection:text-white">
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="bg-fx" aria-hidden="true"></div>
 
-    <div class="grid-bg"></div>
-    <div class="fixed inset-0 pointer-events-none z-[-1]"
-        style="background: radial-gradient(circle at center, transparent 0%, #000 100%);"></div>
+  <header class="nav">
+    <div class="container">
+      <a class="brand" href="/" aria-label="MestreJinBruno — início">
+        <img src="/assets/img/GeneralImages/logo.webp" alt="" width="40" height="40">
+        <span>MESTRE<b>JINBRUNO</b></span>
+      </a>
 
-    <nav class="fixed w-full z-50 bg-black/90 border-b-2 border-red-600 backdrop-blur-md">
-        <div class="container mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
-            <a href="#"
-                class="header-logo text-xl sm:text-2xl font-bold tracking-widest text-white italic glitch-hover">
-                MESTRE<span class="text-red-600">JINBRUNO</span>
-            </a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="/" aria-current="page">Início</a>
+        <a href="/news/">Novidades</a>
+        <a href="/#canais">Canais</a>
+        <a href="/#agenda">Agenda</a>
+        <a href="/lojinha/">Grátis</a>
+        <a href="/shop/">Loja</a>
+        <a href="/setup/">Setup</a>
+      </nav>
 
-            <div class="hidden md:flex gap-8 lg:gap-10 text-lg lg:text-xl font-medium tracking-wide">
-                <a href="#home" class="nav-item text-white hover:text-red-500 transition-colors">Início</a>
-                <a href="news.html" class="nav-item text-gray-400 hover:text-red-500 transition-colors">Novidades</a>
-                <a href="#streams" class="nav-item text-gray-400 hover:text-red-500 transition-colors">Transmissões</a>
-                <a href="#schedule" class="nav-item text-gray-400 hover:text-red-500 transition-colors">Agenda</a>
-                <a href="lojinha.html" class="nav-item text-gray-400 hover:text-red-500 transition-colors">Grátis</a>
-                <a href="shop.html" class="nav-item text-gray-400 hover:text-red-500 transition-colors">Loja</a>
-                <a href="setup.html" class="nav-item text-gray-400 hover:text-red-500 transition-colors">Setup</a>
-            </div>
+      <div class="nav-actions">
+        <a class="live-pill" data-live-pill href="https://twitch.tv/mestrejinbruno" target="_blank" rel="noopener">
+          <span class="dot"></span><span data-live-label>Twitch</span><span class="viewers" data-live-viewers></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="mobile-menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
 
-            <a href="https://twitch.tv/mestrejinbruno" target="_blank"
-                class="hidden md:flex items-center gap-2 px-4 lg:px-6 py-2 bg-red-600 hover:bg-white hover:text-black text-white font-bold uppercase clip-path-btn transition-all duration-300 transform hover:skew-x-[-10deg] text-sm lg:text-base">
-                <span class="w-2 h-2 lg:w-3 lg:h-3 bg-white rounded-full animate-ping"></span>
-                AO VIVO
-            </a>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/" aria-current="page">Início</a>
+    <a href="/news/">Novidades</a>
+    <a href="/#canais">Canais</a>
+    <a href="/#agenda">Agenda</a>
+    <a href="/lojinha/">Grátis</a>
+    <a href="/shop/">Loja</a>
+    <a href="/setup/">Setup</a>
+    <a class="live-pill btn-lg" data-live-pill href="https://twitch.tv/mestrejinbruno" target="_blank" rel="noopener" style="margin-top:24px;justify-content:center">
+      <span class="dot"></span><span data-live-label>Twitch</span><span class="viewers" data-live-viewers></span>
+    </a>
+  </div>
 
-            <button class="md:hidden text-2xl text-red-600"
-                onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-                <i class="fas fa-bars"></i>
-            </button>
+  <main id="conteudo">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="/assets/img/2.webp" alt="" fetchpriority="high">
+      </div>
+      <div class="container">
+        <div>
+          <span class="eyebrow reveal">Bem-vindo à Resistência</span>
+          <h1 class="hero-title reveal reveal-d1">
+            <span>Mestre</span>
+            <span class="text-gradient">JinBruno</span>
+          </h1>
+          <p class="hero-typing reveal reveal-d2" aria-live="polite"><span id="typing">Jogos ao vivo todos os dias!</span><span class="caret" aria-hidden="true"></span></p>
+          <p class="hero-lead reveal reveal-d2">Gameplay de alta performance, resenha sem filtro e a comunidade mais leal do cenário. Cola na live e faz parte disso.</p>
+          <div class="hero-ctas reveal reveal-d3">
+            <a class="btn btn-primary btn-lg" href="https://twitch.tv/mestrejinbruno" target="_blank" rel="noopener"><i class="fab fa-twitch"></i> Assistir na Twitch</a>
+            <a class="btn btn-ghost btn-lg" href="/lojinha/"><i class="fas fa-gift"></i> Prêmios grátis</a>
+          </div>
         </div>
 
-        <div id="mobile-menu"
-            class="hidden bg-black border-b border-red-600 p-4 flex flex-col gap-4 md:hidden text-center text-base">
-            <a href="#home" class="text-white font-bold py-2">INÍCIO</a>
-            <a href="news.html" class="text-gray-400 py-2">NOVIDADES</a>
-            <a href="#streams" class="text-gray-400 py-2">TRANSMISSÕES</a>
-            <a href="#schedule" class="text-gray-400 py-2">AGENDA</a>
-            <a href="lojinha.html" class="text-gray-400 py-2">GRÁTIS</a>
-            <a href="shop.html" class="text-gray-400 py-2">LOJA</a>
-            <a href="setup.html" class="text-gray-400 py-2">SETUP</a>
-        </div>
-    </nav>
-
-    <section id="home" class="min-h-screen flex items-center justify-center relative pt-16 sm:pt-20">
-        <div class="absolute inset-0 z-[-1] opacity-40">
-            <img src="2.png" class="w-full h-full object-cover grayscale">
-        </div>
-
-        <div class="container mx-auto px-4 sm:px-6 text-center z-10">
-            <div
-                class="mb-4 sm:mb-6 inline-block border border-red-600 bg-red-600/10 px-3 sm:px-4 py-1 rounded-none skew-x-[-10deg]">
-                <span
-                    class="text-red-500 font-bold tracking-[0.2em] text-1xl sm:text-2xl uppercase skew-x-[10deg] block">Bem-vindo
-                    à
-                    Resistência</span>
-            </div>
-
-            <h1
-                class="hero-title text-3xl sm:text-3xl md:text-9xl font-bold mb-2 text-white leading-none tracking-tighter drop-shadow-lg">
-                MESTRE <br>
-                <span
-                    class="text-transparent bg-clip-text bg-gradient-to-t from-red-600 to-red-400 text-glow-red">JINBRUNO</span>
-            </h1>
-
-            <div class="typing-container flex justify-center items-center mb-6 sm:mb-8">
-                <h2 class="hero-subtitle text-lg sm:text-xl md:text-3xl font-medium typing-text" id="typing-text"></h2>
-            </div>
-
-            <p
-                class="text-base sm:text-xl md:text-2xl text-gray-100 max-w-2xl mx-auto mb-8 sm:mb-10 font-light border-l-4 border-red-600 pl-4 text-left md:text-center md:border-l-0 md:pl-0">
-                Gameplay de alta performance, resenha sem filtro e a comunidade mais leal do cenário.
-            </p>
-
-            <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center">
-                <a href="#streams"
-                    class="px-6 sm:px-10 py-3 sm:py-4 bg-red-600 text-white font-bold text-lg sm:text-2xl uppercase tracking-widest hover:bg-white hover:text-red-600 transition-all clip-path-btn">
-                    Assistir
-                </a>
-                <a href="lojinha.html"
-                    class="px-6 sm:px-10 py-3 sm:py-4 border-2 border-white text-white font-bold text-lg sm:text-2xl uppercase tracking-widest hover:bg-white hover:text-black transition-all clip-path-btn">
-                    Grátis
-                </a>
-            </div>
-        </div>
+        <!-- Card de live: preenchido pelo home.js com o status real da Twitch -->
+        <aside class="hero-card reveal reveal-d2" id="live-card" aria-live="polite">
+          <div class="thumb">
+            <img src="/assets/img/GeneralImages/copa-clubista.webp" alt="Copa Clubista" id="live-thumb">
+          </div>
+          <div class="body">
+            <div class="label" id="live-label"><i class="far fa-calendar"></i> Próxima live</div>
+            <h3 id="live-title">Carregando…</h3>
+            <p id="live-sub">Horário de Brasília</p>
+            <a class="btn btn-primary btn-block" id="live-btn" href="https://twitch.tv/mestrejinbruno" target="_blank" rel="noopener"><i class="fab fa-twitch"></i> Seguir na Twitch</a>
+          </div>
+        </aside>
+      </div>
+      <a href="#canais" class="scroll-hint" aria-label="Rolar para baixo"><i class="fas fa-chevron-down"></i></a>
     </section>
 
-    <section class="bg-red-600 py-4 sm:py-6 border-y-4 border-white">
-        <div
-            class="container mx-auto px-4 sm:px-6 flex flex-wrap justify-between items-center text-center gap-4 sm:gap-8 stats-section">
-            <div class="flex-1 min-w-[45%] sm:min-w-[150px]">
-                <h3 class="text-3xl sm:text-5xl font-bold text-white">5.9K+</h3>
-                <p class="text-black font-bold uppercase tracking-widest text-xs sm:text-sm">Seguidores</p>
-            </div>
-            <div class="w-px h-8 sm:h-12 bg-black/30 hidden sm:block"></div>
-            <div class="flex-1 min-w-[45%] sm:min-w-[150px]">
-                <h3 class="text-3xl sm:text-5xl font-bold text-white">Top 1%</h3>
-                <p class="text-black font-bold uppercase tracking-widest text-xs sm:text-sm">Rank Brasil</p>
-            </div>
-            <div class="w-px h-8 sm:h-12 bg-black/30 hidden sm:block"></div>
-            <div class="flex-1 min-w-[45%] sm:min-w-[150px]">
-                <h3 class="text-3xl sm:text-5xl font-bold text-white">441K+</h3>
-                <p class="text-black font-bold uppercase tracking-widest text-xs sm:text-sm">Visualizações</p>
-            </div>
-            <div class="w-px h-8 sm:h-12 bg-black/30 hidden sm:block"></div>
-            <div class="flex-1 min-w-[45%] sm:min-w-[150px]">
-                <h3 class="text-3xl sm:text-5xl font-bold text-white">5000+</h3>
-                <p class="text-black font-bold uppercase tracking-widest text-xs sm:text-sm">Horas de Live</p>
-            </div>
+    <!-- NÚMEROS -->
+    <section class="stats">
+      <div class="container">
+        <div class="stats-grid reveal">
+          <div class="stat"><strong>5.9K<em>+</em></strong><span>Seguidores</span></div>
+          <div class="stat"><strong>Top <em>1%</em></strong><span>Rank Brasil</span></div>
+          <div class="stat"><strong>441K<em>+</em></strong><span>Visualizações</span></div>
+          <div class="stat"><strong>5000<em>+</em></strong><span>Horas de live</span></div>
         </div>
+      </div>
     </section>
 
-    <section id="streams" class="py-16 sm:py-24 bg-zinc-900 relative overflow-hidden">
-        <div
-            class="absolute -right-10 sm:-right-20 top-10 sm:top-20 text-[10rem] sm:text-[20rem] font-bold text-white opacity-[0.02] select-none pointer-events-none">
-            LIVE</div>
-
-        <div class="container mx-auto px-4 sm:px-6">
-            <h2 class="text-3xl sm:text-5xl font-bold text-white mb-8 sm:mb-12 border-l-8 border-red-600 pl-4 sm:pl-6">
-                CANAIS DE TRANSMISSÃO</h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-                <a href="https://twitch.tv/mestrejinbruno" target="_blank"
-                    class="group relative block bg-black border border-gray-800 hover:border-purple-600 h-80 sm:h-96 transition-all duration-300 hover:-translate-y-2">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
-                    <img src="GeneralImages/logo.png"
-                        class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity">
-
-                    <div class="absolute bottom-0 left-0 p-4 sm:p-8 z-20 w-full">
-                        <i
-                            class="fab fa-twitch text-4xl sm:text-5xl text-purple-500 mb-2 sm:mb-4 group-hover:text-white transition-colors"></i>
-                        <h3 class="text-2xl sm:text-4xl text-white font-bold mb-1 sm:mb-2">TWITCH</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm mb-2 sm:mb-4">Lives diárias, chat exclusivo e
-                            gameplay ao vivo.</p>
-                        <div class="w-full h-1 bg-gray-800 mt-2 sm:mt-4 group-hover:bg-purple-600 transition-colors">
-                        </div>
-                    </div>
-                </a>
-
-                <a href="https://kick.com/mestrejinbruno" target="_blank"
-                    class="group relative block bg-black border border-gray-800 hover:border-green-500 h-80 sm:h-96 transition-all duration-300 hover:-translate-y-2">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
-                    <img src="GeneralImages/logokick.png"
-                        class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity">
-
-                    <div class="absolute bottom-0 left-0 p-4 sm:p-8 z-20 w-full">
-                        <i
-                            class="fa-brands fa-kickstarter text-4xl sm:text-5xl text-green-500 mb-2 sm:mb-4 group-hover:text-white transition-colors"></i>
-                        <h3 class="text-2xl sm:text-4xl text-white font-bold mb-1 sm:mb-2">KICK</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm mb-2 sm:mb-4">Conteúdo sem filtro e alta bitrate.</p>
-                        <div class="w-full h-1 bg-gray-800 mt-2 sm:mt-4 group-hover:bg-green-500 transition-colors">
-                        </div>
-                    </div>
-                </a>
-
-                <a href="https://www.tiktok.com/@mestrejinbruno" target="_blank"
-                    class="group relative block bg-black border border-gray-800 hover:border-[#ff0050] h-80 sm:h-96 transition-all duration-300 hover:-translate-y-2">
-
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
-
-                    <img src="GeneralImages/logotiktok.png" alt="TikTok Background"
-                        class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity">
-
-                    <div class="absolute bottom-0 left-0 p-4 sm:p-8 z-20 w-full">
-                        <i
-                            class="fa-brands fa-tiktok text-4xl sm:text-5xl text-[#00fdff] mb-2 sm:mb-4 group-hover:text-white transition-colors"></i>
-
-                        <h3 class="text-2xl sm:text-4xl text-white font-bold mb-1 sm:mb-2">TIKTOK</h3>
-
-                        <p class="text-gray-400 text-xs sm:text-sm mb-2 sm:mb-4">Vídeos curtos, lives, tendências e
-                            momentos das lives.</p>
-
-                        <div class="w-full h-1 bg-gray-800 mt-2 sm:mt-4 group-hover:bg-[#ff0050] transition-colors">
-                        </div>
-                    </div>
-                </a>
-
-                <a href="https://youtube.com/@MestreJinBruno" target="_blank"
-                    class="group relative block bg-black border border-gray-800 hover:border-red-600 h-80 sm:h-96 transition-all duration-300 hover:-translate-y-2">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
-                    <img src="GeneralImages/logokick.png"
-                        class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity">
-
-                    <div class="absolute bottom-0 left-0 p-4 sm:p-8 z-20 w-full">
-                        <i
-                            class="fab fa-youtube text-4xl sm:text-5xl text-red-600 mb-2 sm:mb-4 group-hover:text-white transition-colors"></i>
-                        <h3 class="text-2xl sm:text-4xl text-white font-bold mb-1 sm:mb-2">YOUTUBE</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm mb-2 sm:mb-4">Melhores momentos, lives, vods e
-                            tutoriais.
-                        </p>
-                        <div class="w-full h-1 bg-gray-800 mt-2 sm:mt-4 group-hover:bg-red-600 transition-colors"></div>
-                    </div>
-                </a>
-
-                <a href="https://www.youtube.com/@BallonFut?sub_confirmation=1" target="_blank"
-                    class="group relative block bg-black border border-gray-800 hover:border-red-600 h-80 sm:h-96 transition-all duration-300 hover:-translate-y-2">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent z-10"></div>
-                    <img src="GeneralImages/logoballon.png"
-                        class="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity">
-
-                    <div class="absolute bottom-0 left-0 p-4 sm:p-8 z-20 w-full">
-                        <i
-                            class="fab fa-youtube text-4xl sm:text-5xl text-red-600 mb-2 sm:mb-4 group-hover:text-white transition-colors"></i>
-                        <h3 class="text-2xl sm:text-4xl text-white font-bold mb-1 sm:mb-2">YOUTUBE - BALLONFUT</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm mb-2 sm:mb-4">Canal extra com vídeos exclusivos de
-                            futebol.</p>
-                        <div class="w-full h-1 bg-gray-800 mt-2 sm:mt-4 group-hover:bg-red-600 transition-colors"></div>
-                    </div>
-                </a>
-            </div>
+    <!-- CANAIS -->
+    <section class="section" id="canais">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Onde me encontrar</span>
+            <h2>Canais de <span class="text-red">transmissão</span></h2>
+          </div>
+          <p>Lives diárias, cortes, vídeos completos e muito conteúdo extra. Escolha sua plataforma favorita.</p>
         </div>
+
+        <div class="platforms">
+          <a class="platform platform--twitch reveal" href="https://twitch.tv/mestrejinbruno" target="_blank" rel="noopener">
+            <img src="/assets/img/GeneralImages/copa-clubista.webp" alt="" loading="lazy">
+            <i class="fas fa-arrow-up-right-from-square go"></i>
+            <span class="icon"><i class="fab fa-twitch"></i></span>
+            <h3>Twitch</h3>
+            <p>Lives diárias, chat exclusivo e gameplay ao vivo.</p>
+          </a>
+          <a class="platform platform--kick reveal reveal-d1" href="https://kick.com/mestrejinbruno" target="_blank" rel="noopener">
+            <img src="/assets/img/GeneralImages/logokick.webp" alt="" loading="lazy">
+            <i class="fas fa-arrow-up-right-from-square go"></i>
+            <span class="icon"><i class="fab fa-kickstarter-k"></i></span>
+            <h3>Kick</h3>
+            <p>Conteúdo sem filtro e alta bitrate.</p>
+          </a>
+          <a class="platform platform--youtube reveal reveal-d2" href="https://youtube.com/@MestreJinBruno" target="_blank" rel="noopener">
+            <img src="/assets/img/GeneralImages/logo.webp" alt="" loading="lazy">
+            <i class="fas fa-arrow-up-right-from-square go"></i>
+            <span class="icon"><i class="fab fa-youtube"></i></span>
+            <h3>YouTube</h3>
+            <p>Melhores momentos, lives, VODs e tutoriais.</p>
+          </a>
+          <a class="platform platform--youtube reveal reveal-d3" href="https://www.youtube.com/@BallonFut?sub_confirmation=1" target="_blank" rel="noopener">
+            <img src="/assets/img/GeneralImages/logoballon.webp" alt="" loading="lazy">
+            <i class="fas fa-arrow-up-right-from-square go"></i>
+            <span class="icon"><i class="fas fa-futbol"></i></span>
+            <h3>BallonFut</h3>
+            <p>Canal extra com vídeos exclusivos de futebol.</p>
+          </a>
+          <a class="platform platform--tiktok reveal reveal-d3" href="https://www.tiktok.com/@mestrejinbruno" target="_blank" rel="noopener">
+            <img src="/assets/img/GeneralImages/logotiktok.webp" alt="" loading="lazy">
+            <i class="fas fa-arrow-up-right-from-square go"></i>
+            <span class="icon"><i class="fab fa-tiktok"></i></span>
+            <h3>TikTok</h3>
+            <p>Vídeos curtos, tendências e momentos das lives.</p>
+          </a>
+        </div>
+      </div>
     </section>
 
-    <section id="schedule" class="py-12 sm:py-20 container mx-auto px-4 sm:px-6">
-        <h2 class="text-3xl sm:text-5xl font-bold text-center text-white mb-8 sm:mb-16">AGENDA DE <span
-                class="text-red-600">BATALHA</span>
-        </h2>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            <div class="bg-zinc-900 border-l-4 border-gray-600 p-4 sm:p-6 hover:border-red-600 transition-colors group"
-                data-day="1">
-                <h4 class="text-2xl sm:text-3xl text-white font-bold mb-1 sm:mb-2 group-hover:text-red-500">SEGUNDA</h4>
-                <div class="flex items-center gap-2 text-gray-400 mb-1 sm:mb-2">
-                    <i class="far fa-clock clock-static"></i>
-                    <span class="text-sm sm:text-base">15:00 - 17:00</span>
-                </div>
-                <span
-                    class="inline-block bg-gray-800 text-white px-2 sm:px-3 py-1 text-xs sm:text-sm font-bold uppercase">Edição
-                    de Vídeo</span>
-                <p class="text-gray-500 mt-2 sm:mt-3 text-xs sm:text-sm">Preparação de conteúdo para a semana, edição de
-                    clipes e highlights.</p>
-            </div>
-
-            <div class="bg-zinc-900 border-l-4 border-gray-600 p-4 sm:p-6 hover:border-red-600 transition-colors group"
-                data-day="2">
-                <h4 class="text-2xl sm:text-3xl text-white font-bold mb-1 sm:mb-2 group-hover:text-red-500">TERÇA</h4>
-                <div class="flex items-center gap-2 text-gray-400 mb-1 sm:mb-2">
-                    <i class="far fa-clock clock-static"></i>
-                    <span class="text-sm sm:text-base">15:00 - 17:00</span>
-                </div>
-                <span
-                    class="inline-block bg-gray-800 text-white px-2 sm:px-3 py-1 text-xs sm:text-sm font-bold uppercase">Ranked
-                    Tryhard</span>
-                <p class="text-gray-500 mt-2 sm:mt-3 text-xs sm:text-sm">Foco total no ranked, subindo elo e
-                    demonstrando estratégias avançadas.</p>
-            </div>
-
-            <div class="bg-zinc-900 border-l-4 border-gray-600 p-4 sm:p-6 hover:border-red-600 transition-colors group"
-                data-day="3">
-                <h4 class="text-2xl sm:text-3xl text-white font-bold mb-1 sm:mb-2 group-hover:text-red-500">QUARTA</h4>
-                <div class="flex items-center gap-2 text-gray-400 mb-1 sm:mb-2">
-                    <i class="far fa-clock clock-static"></i>
-                    <span class="text-sm sm:text-base">15:00 - 17:00</span>
-                </div>
-                <span
-                    class="inline-block bg-gray-800 text-white px-2 sm:px-3 py-1 text-xs sm:text-sm font-bold uppercase">Com
-                    a Comunidade</span>
-                <p class="text-gray-500 mt-2 sm:mt-3 text-xs sm:text-sm">Jogando com os viewers, desafios da comunidade
-                    e interação direta.</p>
-            </div>
-
-            <div class="bg-zinc-900 border-l-4 border-gray-600 p-4 sm:p-6 hover:border-red-600 transition-colors group"
-                data-day="4">
-                <h4 class="text-2xl sm:text-3xl text-white font-bold mb-1 sm:mb-2 group-hover:text-red-500">QUINTA</h4>
-                <div class="flex items-center gap-2 text-gray-400 mb-1 sm:mb-2">
-                    <i class="far fa-clock clock-static"></i>
-                    <span class="text-sm sm:text-base">15:00 - 17:00</span>
-                </div>
-                <span
-                    class="inline-block bg-gray-800 text-white px-2 sm:px-3 py-1 text-xs sm:text-sm font-bold uppercase">Jogando
-                    com Viewers</span>
-                <p class="text-gray-500 mt-2 sm:mt-3 text-xs sm:text-sm">Mais uma sessão de jogatina com a comunidade,
-                    desta vez focando em jogos cooperativos.</p>
-            </div>
-
-            <div class="bg-zinc-900 border-l-4 border-gray-600 p-4 sm:p-6 hover:border-red-600 transition-colors group"
-                data-day="5">
-                <h4 class="text-2xl sm:text-3xl text-white font-bold mb-1 sm:mb-2 group-hover:text-red-500">SEXTA</h4>
-                <div class="flex items-center gap-2 text-gray-400 mb-1 sm:mb-2">
-                    <i class="far fa-clock clock-static"></i>
-                    <span class="text-sm sm:text-base">15:00 - 17:00</span>
-                </div>
-                <span
-                    class="inline-block bg-gray-800 text-white px-2 sm:px-3 py-1 text-xs sm:text-sm font-bold uppercase">Jogando
-                    com Viewers</span>
-                <p class="text-gray-500 mt-2 sm:mt-3 text-xs sm:text-sm">Encerrando a semana com uma maratona de jogos
-                    variados junto da comunidade.</p>
-            </div>
-
-            <div class="bg-zinc-900 border-l-4 border-gray-600 p-4 sm:p-6 hover:border-red-600 transition-colors group"
-                data-day="6">
-                <h4 class="text-2xl sm:text-3xl text-white font-bold mb-1 sm:mb-2 group-hover:text-red-500">SÁBADO</h4>
-                <div class="flex items-center gap-2 text-gray-400 mb-1 sm:mb-2">
-                    <i class="far fa-clock clock-static"></i>
-                    <span class="text-sm sm:text-base">15:00 - 17:00</span>
-                </div>
-                <span
-                    class="inline-block bg-gray-800 text-white px-2 sm:px-3 py-1 text-xs sm:text-sm font-bold uppercase">Variados</span>
-                <p class="text-gray-500 mt-2 sm:mt-3 text-xs sm:text-sm">Sessão de jogos variados, testando novidades e
-                    jogos sugeridos pela comunidade.</p>
-            </div>
+    <!-- ÚLTIMOS VÍDEOS (CDN / YouTube) -->
+    <section class="section section--alt" id="videos">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Direto do YouTube</span>
+            <h2>Últimos <span class="text-red">vídeos</span></h2>
+          </div>
+          <a class="link-arrow" href="/news/">Ver todos <i class="fas fa-arrow-right"></i></a>
         </div>
-
-        <div class="mt-8 sm:mt-10 text-center">
-            <p class="text-gray-500 uppercase tracking-widest text-xs sm:text-sm">Horário de Brasília (GMT-3)</p>
-            <div class="mt-4 text-center glass-effect rounded-lg py-3 sm:py-4 px-4 sm:px-6 max-w-sm mx-auto shadow-md">
-                <div class="flex items-center justify-center space-x-2 text-red-500 font-semibold text-lg sm:text-xl">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sm:h-6 sm:w-6" fill="none"
-                        viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2" />
-                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" />
-                    </svg>
-                    <span id="brasil-time"></span>
-                </div>
-            </div>
-        </div>
+        <div class="grid grid-3" id="home-videos"></div>
+      </div>
     </section>
 
-    <section id="sponsors" class="py-12 sm:py-16 bg-black">
-        <div class="container mx-auto px-4 sm:px-6">
-            <h2 class="text-3xl sm:text-5xl font-bold text-center text-white mb-8 sm:mb-12">PATROCINADORES OFICIAIS</h2>
-            <p class="text-center text-gray-300 max-w-2xl mx-auto mb-8 sm:mb-10 text-sm sm:text-base">
-                Um enorme obrigado aos nossos incríveis patrocinadores que apoiam este canal e tornam possível a criação
-                de conteúdo!
-            </p>
-
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6">
-                <a href="https://streamer.livad.stream/?referrer=866002757" target="_blank"
-                    class="sponsor-card bg-zinc-900 border border-gray-800 p-4 sm:p-6 flex items-center justify-center hover:border-red-600 transition-all duration-300 h-24 sm:h-32">
-                    <img src="Sponsor/livad.png" alt="livad" class="max-h-12 sm:max-h-16 max-w-full object-contain">
-                </a>
-
-                <a href="https://www.kaspersky.com.br/lp/special-offer-for-gamers?reseller=br_ecinflu-br_acq_ona_influ__onl_b2c_twitch_lnk_in-mestr_______f94257625ed0ba22"
-                    target="_blank"
-                    class="sponsor-card bg-zinc-900 border border-gray-800 p-4 sm:p-6 flex items-center justify-center hover:border-red-600 transition-all duration-300 h-24 sm:h-32">
-                    <img src="Sponsor/kp.png" alt="Kaspersky" class="max-h-12 sm:max-h-16 max-w-full object-contain">
-                </a>
-
-                <a href="https://www.snowdog.tec.br/" target="_blank"
-                    class="sponsor-card bg-zinc-900 border border-gray-800 p-4 sm:p-6 flex items-center justify-center hover:border-red-600 transition-all duration-300 h-24 sm:h-32">
-                    <img src="Sponsor/snowdog.png" alt="SnowDog" class="max-h-12 sm:max-h-16 max-w-full object-contain">
-                </a>
-
-                <a href="https://www.mercadolivre.com.br/social/mestrejinbruno?matt_word=mestrejinbruno&matt_tool=72646271&forceInApp=true&ref=BMUGHZNus%2BMqjG2yKp4ZY6Mic02u2lAgtef9jS58UHDdYcIIhNDFGyPaO7SR22UAWo%2BxXjMB3iEeeHB%2F5gFcA8c9xsvOa2nkhm63HAY5TwoU4Tab75IRPDhiYQj2cmhkOK7nRT8t4W9%2Boievt2kKAU69Cf4M1o4jSRL9AW29qWxf6aCpurEgYMVKZp7BaTB%2Bu0tIKos%3D"
-                    target="_blank"
-                    class="sponsor-card bg-zinc-900 border border-gray-800 p-4 sm:p-6 flex items-center justify-center hover:border-red-600 transition-all duration-300 h-24 sm:h-32">
-                    <img src="Sponsor/mlivre.png" alt="Mercado Livre"
-                        class="max-h-12 sm:max-h-16 max-w-full object-contain">
-                </a>
-
-                <a href="https://app.husky.io/onboarding/profile-type?ref=bc1c2ea5-b23f-429b-8b41-fc6e1b326ffd"
-                    target="_blank"
-                    class="sponsor-card bg-zinc-900 border border-gray-800 p-4 sm:p-6 flex items-center justify-center hover:border-red-600 transition-all duration-300 h-24 sm:h-32">
-                    <img src="Sponsor/creators.png" alt="Creators"
-                        class="max-h-12 sm:max-h-16 max-w-full object-contain">
-                </a>
-
-                <a href="https://nopi.ng/mestrejinbruno" target="_blank"
-                    class="sponsor-card bg-zinc-900 border border-gray-800 p-4 sm:p-6 flex items-center justify-center hover:border-red-600 transition-all duration-300 h-24 sm:h-32">
-                    <img src="Sponsor/noping.png" alt="NoPing" class="max-h-12 sm:max-h-16 max-w-full object-contain">
-                </a>
-
-                <a href="https://mpago.li/2KVYAzz" target="_blank"
-                    class="sponsor-card bg-zinc-900 border border-gray-800 p-4 sm:p-6 flex items-center justify-center hover:border-red-600 transition-all duration-300 h-24 sm:h-32">
-                    <img src="Sponsor/mpago.png" alt="Mercado Pago"
-                        class="max-h-12 sm:max-h-16 max-w-full object-contain">
-                </a>
-
-                <a href="https://www.facebook.com/groups/379893602817325?locale=pt_BR" target="_blank"
-                    class="sponsor-card bg-zinc-900 border border-gray-800 p-4 sm:p-6 flex items-center justify-center hover:border-red-600 transition-all duration-300 h-24 sm:h-32">
-                    <img src="Sponsor/facebookgroup2.png" alt="GrupoFacebook"
-                        class="max-h-12 sm:max-h-16 max-w-full object-contain">
-                </a>
-
-                <a href="https://warrior.instreamly.com/pt?callbackUrl=https%3A%2F%2Fwarrior.instreamly.com%2Fpt%2Fsponsorships%2Favailable%3FafterOnboarding%3D1"
-                    target="_blank"
-                    class="sponsor-card bg-zinc-900 border border-gray-800 p-4 sm:p-6 flex items-center justify-center hover:border-red-600 transition-all duration-300 h-24 sm:h-32">
-                    <img src="Sponsor/instreamly.png" alt="WarriorStreamingMedia"
-                        class="max-h-12 sm:max-h-16 max-w-full object-contain">
-                </a>
-
-                <a href="https://www.drogariapaulistano.com.br/" target="_blank"
-                    class="sponsor-card bg-zinc-900 border border-gray-800 p-4 sm:p-6 flex items-center justify-center hover:border-red-600 transition-all duration-300 h-24 sm:h-32">
-                    <img src="Sponsor/paulistano.png" alt="Paulistano"
-                        class="max-h-12 sm:max-h-16 max-w-full object-contain">
-                </a>
-            </div>
-
-            <div class="mt-8 sm:mt-10 text-center">
-                <p class="text-gray-400 italic text-sm sm:text-base">
-                    Quer se tornar um patrocinador? Entre em contato: josebruno189@live.com
-                </p>
-            </div>
+    <!-- LIVES PASSADAS (CDN / Twitch) -->
+    <section class="section" id="lives" hidden>
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Perdeu a live?</span>
+            <h2>Lives <span class="text-red">recentes</span></h2>
+          </div>
+          <a class="link-arrow" href="/news/#lives">Ver todas <i class="fas fa-arrow-right"></i></a>
         </div>
+        <div class="grid grid-3" id="home-vods"></div>
+      </div>
     </section>
 
-    <footer id="links" class="bg-black border-t-2 border-red-600 pt-12 sm:pt-20 pb-8 sm:pb-10">
-        <div class="container mx-auto px-4 sm:px-6">
-            <h2 class="text-2xl sm:text-4xl md:text-6xl font-bold text-white mb-6 sm:mb-8 text-center">NÃO PERCA NADA
-            </h2>
-
-            <div class="max-w-2xl mx-auto glass-effect rounded-xl p-4 sm:p-8 mb-8 sm:mb-12">
-                <div class="flex justify-center flex-wrap gap-4 sm:gap-6 mb-6 sm:mb-8">
-                    <a href="https://x.com/MestreJinBruno" target="_blank"
-                        class="social-icon w-12 h-12 sm:w-16 sm:h-16 bg-zinc-900 flex items-center justify-center text-xl sm:text-3xl text-white hover:bg-blue-400 hover:text-white transition-all border border-gray-800 hover:border-white">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="https://chat.whatsapp.com/EwJrX2rp1fq39hlKcbztuN?mode=ac_t" target="_blank"
-                        class="social-icon w-12 h-12 sm:w-16 sm:h-16 bg-zinc-900 flex items-center justify-center text-xl sm:text-3xl text-white hover:bg-green-500 hover:text-white transition-all border border-gray-800 hover:border-white">
-                        <i class="fab fa-whatsapp"></i>
-                    </a>
-                    <a href="https://www.instagram.com/mestrejinbrunoficial/" target="_blank"
-                        class="social-icon w-12 h-12 sm:w-16 sm:h-16 bg-zinc-900 flex items-center justify-center text-xl sm:text-3xl text-white hover:bg-pink-600 hover:text-white transition-all border border-gray-800 hover:border-white">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="https://www.facebook.com/jose.bruno.790/" target="_blank"
-                        class="social-icon w-12 h-12 sm:w-16 sm:h-16 bg-zinc-900 flex items-center justify-center text-xl sm:text-3xl text-white hover:bg-blue-600 hover:text-white transition-all border border-gray-800 hover:border-white">
-                        <i class="fab fa-facebook"></i>
-                    </a>
-                    <a href="https://discord.gg/guy7HVmNp8" target="_blank"
-                        class="social-icon w-12 h-12 sm:w-16 sm:h-16 bg-zinc-900 flex items-center justify-center text-xl sm:text-3xl text-white hover:bg-indigo-600 hover:text-white transition-all border border-gray-800 hover:border-white">
-                        <i class="fab fa-discord"></i>
-                    </a>
-                    <a href="https://www.tiktok.com/@mestrejinbruno" target="_blank"
-                        class="social-icon w-12 h-12 sm:w-16 sm:h-16 bg-zinc-900 flex items-center justify-center text-xl sm:text-3xl text-white hover:bg-black hover:text-white transition-all border border-gray-800 hover:border-white">
-                        <i class="fab fa-tiktok"></i>
-                    </a>
-                    <a href="https://steamcommunity.com/id/Jinbruno/" target="_blank"
-                        class="social-icon w-12 h-12 sm:w-16 sm:h-16 bg-zinc-900 flex items-center justify-center text-xl sm:text-3xl text-white hover:bg-gray-800 hover:text-white transition-all border border-gray-800 hover:border-white">
-                        <i class="fab fa-steam"></i>
-                    </a>
-                </div>
-
-                <div class="space-y-3 sm:space-y-4">
-                    <div class="flex items-center glass-effect p-2 sm:p-3 rounded-lg text-sm sm:text-base">
-                        <i class="fas fa-envelope text-lg sm:text-xl mr-3 sm:mr-4 text-yellow-400"></i>
-                        <span>josebruno189@live.com</span>
-                    </div>
-                    <div class="flex items-center glass-effect p-2 sm:p-3 rounded-lg text-sm sm:text-base">
-                        <i class="fa-solid fa-mobile-screen-button text-lg sm:text-xl mr-3 sm:mr-4 text-cyan-400"></i>
-                        <span>(11) 96920-0944</span>
-                    </div>
-                    <div class="flex items-center glass-effect p-2 sm:p-3 rounded-lg text-sm sm:text-base">
-                        <i class="fas fa-heart text-lg sm:text-xl mr-3 sm:mr-4 text-red-400"></i>
-                        <span>Apoie-me via
-                            <a href="https://livepix.gg/mestrejinbruno" target="_blank" rel="noopener noreferrer"
-                                class="hover:underline text-red-400 ml-1">
-                                LivePix
-                            </a>
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <div
-                class="border-t border-gray-900 pt-6 sm:pt-10 text-gray-600 text-xs sm:text-sm flex flex-col sm:flex-row justify-between items-center gap-4">
-                <p class="text-center sm:text-left">
-                    Copyright &copy; 2025-2026 MestreJinBruno.<br>
-                    <class="sm:hidden"> Todos os direitos reservados.
-                </p>
-                <p class="text-1xl text-center sm:text-right">
-                    Desenvolvido com 💖 por
-                    <a href="https://github.com/SoldadoHumano" target="_blank" rel="noopener noreferrer"
-                        class="hover:underline text-red-500" data-color="#EF4444">
-                        Vitor
-                    </a>
-                </p>
-            </div>
+    <!-- AGENDA -->
+    <section class="section section--alt" id="agenda">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow">Programação semanal</span>
+          <h2>Agenda de <span class="text-red">batalha</span></h2>
+          <p>De segunda a sábado, sempre no mesmo horário. Ativa o sininho pra não perder.</p>
         </div>
-    </footer>
 
-    <script>
-        // Mobile Menu Toggle
-        document.getElementById('mobile-menu-toggle')?.addEventListener('click', () => {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        });
+        <div class="schedule">
+          <article class="day reveal" data-day="1">
+            <div class="day-top"><h3>Segunda</h3><span class="time"><i class="far fa-clock"></i>15:00 – 17:00</span></div>
+            <span class="tag">Edição de vídeo</span>
+            <p>Preparação de conteúdo para a semana, edição de clipes e highlights.</p>
+          </article>
+          <article class="day reveal reveal-d1" data-day="2">
+            <div class="day-top"><h3>Terça</h3><span class="time"><i class="far fa-clock"></i>15:00 – 17:00</span></div>
+            <span class="tag">Ranked tryhard</span>
+            <p>Foco total no ranked, subindo elo e demonstrando estratégias avançadas.</p>
+          </article>
+          <article class="day reveal reveal-d2" data-day="3">
+            <div class="day-top"><h3>Quarta</h3><span class="time"><i class="far fa-clock"></i>15:00 – 17:00</span></div>
+            <span class="tag">Com a comunidade</span>
+            <p>Jogando com os viewers, desafios da comunidade e interação direta.</p>
+          </article>
+          <article class="day reveal" data-day="4">
+            <div class="day-top"><h3>Quinta</h3><span class="time"><i class="far fa-clock"></i>15:00 – 17:00</span></div>
+            <span class="tag">Jogando com viewers</span>
+            <p>Mais uma sessão de jogatina com a comunidade, desta vez focando em jogos cooperativos.</p>
+          </article>
+          <article class="day reveal reveal-d1" data-day="5">
+            <div class="day-top"><h3>Sexta</h3><span class="time"><i class="far fa-clock"></i>15:00 – 17:00</span></div>
+            <span class="tag">Jogando com viewers</span>
+            <p>Encerrando a semana com uma maratona de jogos variados junto da comunidade.</p>
+          </article>
+          <article class="day reveal reveal-d2" data-day="6">
+            <div class="day-top"><h3>Sábado</h3><span class="time"><i class="far fa-clock"></i>15:00 – 17:00</span></div>
+            <span class="tag">Variados</span>
+            <p>Sessão de jogos variados, testando novidades e jogos sugeridos pela comunidade.</p>
+          </article>
+        </div>
 
-        // Typing Animation
-        const phrases = [
-            "Jogos ao vivo todos os dias!",
-            "Transmissões interativas com viewers",
-            "Junte-se à nossa comunidade incrível",
-            "Novo conteúdo em cada transmissão",
-            "Vamos nos divertir juntos!"
-        ];
+        <div class="clock-bar reveal">
+          <span><i class="far fa-clock"></i> Agora em Brasília</span>
+          <strong id="brasil-time">--:--:--</strong>
+          <span class="sep" aria-hidden="true"></span>
+          <span>GMT-3</span>
+        </div>
+      </div>
+    </section>
 
-        let currentPhrase = 0;
-        let currentLetter = 0;
-        let isDeleting = false;
-        let typingSpeed = 50;
+    <!-- PATROCINADORES -->
+    <section class="section" id="patrocinadores">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <span class="eyebrow">Quem apoia</span>
+          <h2>Patrocinadores <span class="text-red">oficiais</span></h2>
+          <p>Um enorme obrigado aos parceiros que apoiam o canal e tornam possível a criação de conteúdo.</p>
+        </div>
 
-        function typeWriter() {
-            const typingText = document.getElementById('typing-text');
-            if (isDeleting) {
-                typingText.textContent = phrases[currentPhrase].substring(0, currentLetter - 1);
-                currentLetter--;
-                typingSpeed = 70;
-            } else {
-                typingText.textContent = phrases[currentPhrase].substring(0, currentLetter + 1);
-                currentLetter++;
-                typingSpeed = 70;
-            }
-            if (!isDeleting && typingText.textContent === phrases[currentPhrase]) {
-                typingSpeed = 2000;
-                isDeleting = true;
-                typingText.classList.add('typing-complete');
-            } else if (isDeleting && typingText.textContent === '') {
-                isDeleting = false;
-                currentPhrase = (currentPhrase + 1) % phrases.length;
-                typingSpeed = 500;
-                typingText.classList.remove('typing-complete');
-            }
+        <div class="sponsors reveal">
+          <a class="sponsor" href="https://streamer.livad.stream/?referrer=866002757" target="_blank" rel="noopener sponsored"><img src="/assets/img/Sponsor/livad.webp" alt="Livad" loading="lazy"></a>
+          <a class="sponsor" href="https://www.kaspersky.com.br/lp/special-offer-for-gamers?reseller=br_ecinflu-br_acq_ona_influ__onl_b2c_twitch_lnk_in-mestr_______f94257625ed0ba22" target="_blank" rel="noopener sponsored"><img src="/assets/img/Sponsor/kp.webp" alt="Kaspersky" loading="lazy"></a>
+          <a class="sponsor" href="https://www.snowdog.tec.br/" target="_blank" rel="noopener sponsored"><img src="/assets/img/Sponsor/snowdog.webp" alt="SnowDog" loading="lazy"></a>
+          <a class="sponsor" href="https://www.mercadolivre.com.br/social/mestrejinbruno?matt_word=mestrejinbruno&amp;matt_tool=72646271&amp;forceInApp=true&amp;ref=BMUGHZNus%2BMqjG2yKp4ZY6Mic02u2lAgtef9jS58UHDdYcIIhNDFGyPaO7SR22UAWo%2BxXjMB3iEeeHB%2F5gFcA8c9xsvOa2nkhm63HAY5TwoU4Tab75IRPDhiYQj2cmhkOK7nRT8t4W9%2Boievt2kKAU69Cf4M1o4jSRL9AW29qWxf6aCpurEgYMVKZp7BaTB%2Bu0tIKos%3D" target="_blank" rel="noopener sponsored"><img src="/assets/img/Sponsor/mlivre.webp" alt="Mercado Livre" loading="lazy"></a>
+          <a class="sponsor" href="https://app.husky.io/onboarding/profile-type?ref=bc1c2ea5-b23f-429b-8b41-fc6e1b326ffd" target="_blank" rel="noopener sponsored"><img src="/assets/img/Sponsor/creators.webp" alt="Creators" loading="lazy"></a>
+          <a class="sponsor" href="https://nopi.ng/mestrejinbruno" target="_blank" rel="noopener sponsored"><img src="/assets/img/Sponsor/noping.webp" alt="NoPing" loading="lazy"></a>
+          <a class="sponsor" href="https://mpago.li/2KVYAzz" target="_blank" rel="noopener sponsored"><img src="/assets/img/Sponsor/mpago.webp" alt="Mercado Pago" loading="lazy"></a>
+          <a class="sponsor" href="https://byvitor.com.br/" target="_blank" rel="noopener sponsored"><img src="/assets/img/Sponsor/byvitor.webp" alt="ByVitor Technologies" loading="lazy"></a>
+          <a class="sponsor" href="https://warrior.instreamly.com/pt?callbackUrl=https%3A%2F%2Fwarrior.instreamly.com%2Fpt%2Fsponsorships%2Favailable%3FafterOnboarding%3D1" target="_blank" rel="noopener sponsored"><img src="/assets/img/Sponsor/instreamly.webp" alt="Warrior Streaming Media" loading="lazy"></a>
+          <a class="sponsor" href="https://www.drogariapaulistano.com.br/" target="_blank" rel="noopener sponsored"><img src="/assets/img/Sponsor/paulistano.webp" alt="Drogaria Paulistano" loading="lazy"></a>
+          <a class="sponsor" href="https://www.facebook.com/groups/379893602817325?locale=pt_BR" target="_blank" rel="noopener"><img src="/assets/img/Sponsor/facebookgroup2.webp" alt="Grupo no Facebook" loading="lazy"></a>
+        </div>
 
-            setTimeout(typeWriter, typingSpeed);
-        }
+        <p class="sponsor-cta reveal">Quer se tornar um patrocinador? <a href="mailto:josebruno189@live.com">josebruno189@live.com</a></p>
+      </div>
+    </section>
 
-        // Brazil Time
-        function updateBrazilTime() {
-            const now = new Date();
-            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    <!-- CTA LOJINHA -->
+    <section class="section section--tight">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>Assista. Acumule. Resgate.</h2>
+            <p>Cada minuto de live vira MestreCoins que você troca por jogos, periféricos e até console. Sem sorteio, sem custo.</p>
+          </div>
+          <a class="btn btn-lg" href="/lojinha/"><i class="fas fa-coins"></i> Ver recompensas</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            const brasilOffset = -3;
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="brand" href="/"><img src="/assets/img/GeneralImages/logo.webp" alt="" width="40" height="40" loading="lazy"><span>MESTRE<b>JINBRUNO</b></span></a>
+          <p>Gameplay de alta performance, resenha sem filtro e a comunidade mais leal do cenário.</p>
+          <div class="socials">
+            <a href="https://twitch.tv/mestrejinbruno" target="_blank" rel="noopener" aria-label="Twitch"><i class="fab fa-twitch"></i></a>
+            <a href="https://youtube.com/@MestreJinBruno" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://kick.com/mestrejinbruno" target="_blank" rel="noopener" aria-label="Kick"><i class="fab fa-kickstarter-k"></i></a>
+            <a href="https://www.tiktok.com/@mestrejinbruno" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://www.instagram.com/mestrejinbrunoficial/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://x.com/MestreJinBruno" target="_blank" rel="noopener" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://discord.gg/guy7HVmNp8" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>
+            <a href="https://chat.whatsapp.com/EwJrX2rp1fq39hlKcbztuN?mode=ac_t" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/jose.bruno.790/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://steamcommunity.com/id/Jinbruno/" target="_blank" rel="noopener" aria-label="Steam"><i class="fab fa-steam"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <ul class="footer-links">
+            <li><a href="/">Início</a></li>
+            <li><a href="/news/">Novidades</a></li>
+            <li><a href="/#canais">Canais</a></li>
+            <li><a href="/#agenda">Agenda</a></li>
+            <li><a href="/lojinha/">Grátis</a></li>
+            <li><a href="/shop/">Loja</a></li>
+            <li><a href="/setup/">Setup</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul class="footer-links">
+            <li><i class="fas fa-envelope"></i><a href="mailto:josebruno189@live.com">josebruno189@live.com</a></li>
+            <li><i class="fas fa-mobile-screen-button"></i><a href="tel:+5511969200944">(11) 96920-0944</a></li>
+            <li><i class="fas fa-heart"></i><a href="https://livepix.gg/mestrejinbruno" target="_blank" rel="noopener">Apoie via LivePix</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025–<span data-year>2026</span> MestreJinBruno. Todos os direitos reservados.</p>
+        <p>Desenvolvido com 💖 por <a href="https://github.com/SoldadoHumano" target="_blank" rel="noopener">Vitor</a></p>
+      </div>
+    </div>
+  </footer>
 
-            const brasilDate = new Date(utc + (3600000 * brasilOffset));
-
-            const hours = String(brasilDate.getHours()).padStart(2, '0');
-            const minutes = String(brasilDate.getMinutes()).padStart(2, '0');
-            const seconds = String(brasilDate.getSeconds()).padStart(2, '0');
-
-            document.getElementById('brasil-time').textContent = `${hours}:${minutes}:${seconds}`;
-        }
-
-        // Update Current Day (switch static/animated clocks)
-        function updateCurrentDay() {
-            const daysOfWeek = ['DOMINGO', 'SEGUNDA', 'TERÇA', 'QUARTA', 'QUINTA', 'SEXTA', 'SÁBADO'];
-            const now = new Date();
-            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-            const brasilOffset = -3;
-            const brasilDate = new Date(utc + (3600000 * brasilOffset));
-
-            const currentDay = brasilDate.getDay(); // 0 = Domingo, 1 = Segunda, etc.
-
-            // Remove current day styling from all days and ensure they show the static clock
-            document.querySelectorAll('#schedule .bg-zinc-900').forEach(day => {
-                day.classList.remove('current-day', 'glow-red');
-                const title = day.querySelector('h4');
-                const badge = day.querySelector('span');
-                const text = day.querySelector('p');
-                const timeText = day.querySelector('.flex.items-center span');
-
-                // Remove animated clock if present and restore static icon
-                const clockContainer = day.querySelector('.flex.items-center');
-                if (clockContainer) {
-                    const animatedClock = clockContainer.querySelector('.clock-animated');
-                    if (animatedClock) animatedClock.remove();
-
-                    // Ensure a static icon exists
-                    let staticClock = clockContainer.querySelector('.clock-static');
-                    if (!staticClock) {
-                        staticClock = document.createElement('i');
-                        staticClock.className = 'far fa-clock clock-static';
-                        clockContainer.insertBefore(staticClock, clockContainer.firstChild);
-                    }
-                }
-
-                if (title) title.classList.remove('current-day-title');
-                if (badge) badge.classList.remove('current-day-badge');
-                if (text) text.classList.remove('current-day-text');
-                if (timeText) timeText.classList.remove('current-day-text');
-            });
-
-            // Add current day styling to the correct day and inject animated clock
-            const currentDayElement = document.querySelector(`[data-day="${currentDay}"]`);
-            if (currentDayElement) {
-                currentDayElement.classList.add('current-day', 'glow-red');
-                const title = currentDayElement.querySelector('h4');
-                const badge = currentDayElement.querySelector('span');
-                const text = currentDayElement.querySelector('p');
-                const timeText = currentDayElement.querySelector('.flex.items-center span');
-                const clockContainer = currentDayElement.querySelector('.flex.items-center');
-
-                // Replace static clock with animated one
-                if (clockContainer) {
-                    const staticClock = clockContainer.querySelector('.clock-static');
-                    if (staticClock) staticClock.remove();
-
-                    // Add animated clock
-                    const animatedClock = document.createElement('div');
-                    animatedClock.className = 'clock-animated';
-                    animatedClock.innerHTML = `
-                        <div class="clock-face-animated">
-                            <div class="clock-hand-animated hour-hand-animated"></div>
-                            <div class="clock-hand-animated minute-hand-animated"></div>
-                            <div class="clock-hand-animated second-hand-animated"></div>
-                        </div>
-                    `;
-                    clockContainer.insertBefore(animatedClock, clockContainer.firstChild);
-                }
-
-                if (title) {
-                    title.classList.add('current-day-title');
-                    title.textContent = `${daysOfWeek[currentDay]} (HOJE)`;
-                }
-                if (badge) badge.classList.add('current-day-badge');
-                if (text) text.classList.add('current-day-text');
-                if (timeText) timeText.classList.add('current-day-text');
-            }
-        }
-
-        // Add data-day attributes to schedule items
-        function initializeScheduleDays() {
-            const days = document.querySelectorAll('#schedule .bg-zinc-900');
-            const dayMap = {
-                'SEGUNDA': 1,
-                'TERÇA': 2,
-                'QUARTA': 3,
-                'QUINTA': 4,
-                'SEXTA': 5,
-                'SÁBADO': 6
-            };
-
-            days.forEach(day => {
-                const dayTitle = day.querySelector('h4').textContent.split(' ')[0];
-                if (dayMap[dayTitle]) {
-                    day.setAttribute('data-day', dayMap[dayTitle]);
-                }
-            });
-        }
-
-
-
-        setInterval(updateBrazilTime, 1000);
-        updateBrazilTime();
-
-        // Particle Animation
-        document.querySelectorAll('.particle-title').forEach(el => {
-            setInterval(() => {
-                const particle = document.createElement('span');
-                particle.className = 'particle';
-                particle.style.background = el.dataset.color;
-
-                particle.style.left = Math.random() * el.offsetWidth + 'px';
-                particle.style.top = Math.random() * el.offsetHeight + 'px';
-
-                particle.style.setProperty('--x', (Math.random() - 0.5) * 40 + 'px');
-                particle.style.setProperty('--y', - (Math.random() * 40 + 20) + 'px');
-
-                el.appendChild(particle);
-                setTimeout(() => particle.remove(), 1000);
-            }, 200);
-        });
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(typeWriter, 1000);
-            initializeScheduleDays();
-            updateCurrentDay();
-        });
-    </script>
+  <script src="/assets/js/cdn.js?v=20261128"></script>
+  <script src="/assets/js/main.js?v=20261128"></script>
+  <script src="/assets/js/home.js?v=20261128"></script>
 </body>
-
 </html>
